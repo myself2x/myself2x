@@ -1,0 +1,47 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.yj.recipedrawer'
+    compileSdk 36
+
+    defaultConfig {
+        applicationId 'com.yj.recipedrawer'
+        minSdk 26
+        targetSdk 35
+        versionCode 5
+        versionName '1.4'
+    }
+
+    // 서명 고정: 매번 같은 서명이라 덮어서 설치해도 레시피가 남는다
+    signingConfigs {
+        fixed {
+            storeFile file('recipedrawer.keystore')
+            storePassword 'recipedrawer'
+            keyAlias 'recipedrawer'
+            keyPassword 'recipedrawer'
+        }
+    }
+
+    buildTypes {
+        debug {
+            signingConfig signingConfigs.fixed
+        }
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.fixed
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    // 폰 내장 AI (Gemini Nano, ML Kit GenAI Prompt API)
+    implementation 'com.google.mlkit:genai-prompt:1.0.0-beta5'
+    implementation 'com.google.guava:guava:33.3.1-android'
+}
